@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Секретный подарун</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&family=Comfortaa:wght@500;700&display=swap");
+
+  :root {
+    --bg:#123a2f;
+    --card:#fbf6f0;
+    --content:#f3efe8;
+    --text:#1d241f;
+    --red:#b31b2c;
+    --green:#246b45;
+    --gold:#ffd166;
+    --border:rgba(36,107,69,0.28);
+  }
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.6;
+    color:var(--text);
+    background: var(--bg);
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    min-height:100vh;
+    padding:18px;
+  }
+
+  /* Emoji background */
+  body:before{
+    content:"🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🕯️ 🍪 🦌  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🧤 🧣  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🕯️ 🍪 🦌  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🧤 🧣  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🕯️ 🍪 🦌  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🧤 🧣  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🕯️ 🍪 🦌  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔  🧤 🧣  🎄 ❄️ 🎁 ✨ 🎅 🎀 ⭐️ 🔔";
+    position:fixed;
+    inset:-70px;
+    font-size:28px;
+    line-height:1.85;
+    opacity:0.11;
+    pointer-events:none;
+    transform:rotate(-10deg);
+    white-space:pre-wrap;
+    word-break:break-word;
+    padding:44px;
+    filter:blur(0.2px);
+  }
+
+  .container{
+    max-width:860px;
+    margin:0 auto;
+    background:rgba(255,255,255,0.05);
+    border-radius:18px;
+    box-shadow:0 10px 32px rgba(0,0,0,0.28);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(6px);
+  }
+
+  header{
+    background: var(--green);
+    background-image: radial-gradient(rgba(255,209,102,0.18) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color:white;
+    padding:20px 18px 16px;
+    text-align:center;
+    position:relative;
+  }
+  header .topline{height:6px; background: var(--red); position:absolute; left:0; right:0; top:0;}
+  .header-row{display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;}
+  .header-icon{font-size:30px; line-height:1;}
+  header h1{
+    margin:0;
+    font-size:1.75rem;
+    font-weight:400;
+    letter-spacing:0.2px;
+    font-family:"Pacifico","Brush Script MT",cursive;
+  }
+  header p{margin:8px 0 0;opacity:0.95;font-family:"Comfortaa","Segoe UI",Roboto,Arial,sans-serif;font-weight:700;}
+  .subtitle-emoji{margin-top:8px; font-size:18px; letter-spacing:4px; opacity:0.95;}
+  .garland{display:block;margin:10px auto 0; font-size:18px; letter-spacing:2px; opacity:0.95;}
+
+  .content{padding:18px 18px 22px; background:var(--content);}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px 14px; margin:12px 0;}
+
+  label{
+    display:block;
+    font-weight:800;
+    margin-bottom:8px;
+    font-family:"Comfortaa","Segoe UI",Roboto,Arial,sans-serif;
+    letter-spacing:0.2px;
+  }
+
+  select,input{
+    width:100%;
+    padding:12px 12px;
+    border:2px solid var(--border);
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+    background:white;
+    font-family:"Comfortaa","Segoe UI",Roboto,Arial,sans-serif;
+  }
+  input{font-variant-numeric: tabular-nums; letter-spacing:0.3px;}
+  select:focus,input:focus{border-color:var(--red); box-shadow:0 0 0 4px rgba(179,27,44,0.12);} 
+
+  button{
+    width:100%;
+    margin-top:10px;
+    padding:12px 14px;
+    border:none;
+    border-radius:12px;
+    background: var(--red);
+    color:white;
+    font-weight:900;
+    font-size:16px;
+    cursor:pointer;
+    font-family:"Comfortaa","Segoe UI",Roboto,Arial,sans-serif;
+  }
+  button:hover{filter:brightness(1.04);}
+  button:active{transform:translateY(1px);} 
+
+  .result{margin-top:12px;padding:12px;border-radius:12px;display:none;}
+  .result.ok{background:rgba(36,107,69,0.10);border:1px solid rgba(36,107,69,0.35);} 
+  .result.bad{background:rgba(179,27,44,0.10);border:1px solid rgba(179,27,44,0.35);} 
+
+  .who{font-size:1.08rem;font-weight:950;color:var(--red);} 
+  .small{font-size:0.92rem;opacity:0.9; font-family:"Comfortaa","Segoe UI",Roboto,Arial,sans-serif;}
+
+  .footer-wrap{text-align:center; margin-top:10px;}
+  .footer-wrap .snow{font-size:16px; opacity:0.95; color:white;}
+  .footer{
+    text-align:center;
+    padding:8px 16px 0;
+    color:rgba(255,255,255,0.92);
+    font-size:1.2rem;
+    font-family:"Great Vibes","Pacifico",cursive;
+  }
+
+  /* Snow */
+  .snowfall{pointer-events:none; position:fixed; inset:0; overflow:hidden;}
+  .flake{position:absolute; top:-10px; color:rgba(255,255,255,0.85); animation: fall linear infinite;}
+  @keyframes fall{from{transform:translateY(-10px);} to{transform:translateY(calc(100vh + 20px));}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="topline"></div>
+      <div class="header-row">
+        <span class="header-icon">🎄</span>
+        <h1>Секретный подарун</h1>
+        <span class="header-icon">🎅</span>
+      </div>
+      <p>Выбери имя и введи свой код.</p>
+      <div class="subtitle-emoji">⭐️ 🔔 🕯️ 🍪 🦌 🧤 🧣</div>
+      <span class="garland">🎄 ✦ 🎁 ✦ 🎄</span>
+    </header>
+
+    <div class="content">
+      <div class="card">
+        <label for="person">Кто ты?</label>
+        <select id="person"><option value="Викусик">Викусик</option>
+<option value="Меего">Меего</option>
+<option value="Просто легенда">Просто легенда</option>
+<option value="Туаев">Туаев</option>
+<option value="Лоракуда">Лоракуда</option>
+<option value="Амбруля">Амбруля</option>
+<option value="Амшенский">Амшенский</option></select>
+
+        <label for="secret" style="margin-top:12px;">Код</label>
+        <input id="secret" autocomplete="off" inputmode="numeric" placeholder="Например: 16" />
+
+        <button id="btn">Показать, кому дарить</button>
+
+        <div id="resOk" class="result ok">
+          <div>Ты: <span id="giver" class="who"></span></div>
+          <div>Тебе выпало дарить подарок: <span id="recipient" class="who"></span></div>
+          <div class="small">Не показывай результат другим участникам.</div>
+        </div>
+        <div id="resBad" class="result bad">Код неверный. Проверь число.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-wrap">
+    <div class="snow">❄️ ❄️ ❄️</div>
+    <div class="footer">made by Амбрулита 🎀</div>
+  </div>
+
+  <div class="snowfall" id="snowfall"></div>
+
+<script>
+  const DATA = {"Викусик": {"secret": "16", "recipient": "Меего"}, "Меего": {"secret": "22", "recipient": "Туаев"}, "Просто легенда": {"secret": "24", "recipient": "Амбруля"}, "Туаев": {"secret": "4", "recipient": "Лоракуда"}, "Лоракуда": {"secret": "17", "recipient": "Викусик"}, "Амбруля": {"secret": "6", "recipient": "Амшенский"}, "Амшенский": {"secret": "27", "recipient": "Просто легенда"}};
+  const person = document.getElementById('person');
+  const secret = document.getElementById('secret');
+  const btn = document.getElementById('btn');
+  const resOk = document.getElementById('resOk');
+  const resBad = document.getElementById('resBad');
+  const giver = document.getElementById('giver');
+  const recipient = document.getElementById('recipient');
+
+  function normDigits(s){
+    return (s || '').toString().split(/\D+/).join('');
+  }
+
+  function show(){
+    const p = person.value;
+    const row = DATA[p];
+    resOk.style.display='none';
+    resBad.style.display='none';
+    if(!row){resBad.style.display='block'; return;}
+    if(normDigits(secret.value) === normDigits(row.secret)){
+      giver.textContent = p;
+      recipient.textContent = row.recipient;
+      resOk.style.display='block';
+    } else {
+      resBad.style.display='block';
+    }
+  }
+
+  btn.addEventListener('click', show);
+  secret.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); show(); } });
+
+  // Lightweight snow
+  (function(){
+    const root = document.getElementById('snowfall');
+    const N = 18;
+    for(let i=0;i<N;i++){
+      const f = document.createElement('div');
+      f.className = 'flake';
+      f.textContent = Math.random() < 0.4 ? '❄️' : '✦';
+      const left = Math.random()*100;
+      const dur = 8 + Math.random()*12;
+      const delay = -Math.random()*dur;
+      const size = 12 + Math.random()*16;
+      f.style.left = left + 'vw';
+      f.style.animationDuration = dur + 's';
+      f.style.animationDelay = delay + 's';
+      f.style.fontSize = size + 'px';
+      f.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+      root.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
